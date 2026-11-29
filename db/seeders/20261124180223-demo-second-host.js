@@ -9,7 +9,7 @@ module.exports = {
         full_name: 'Demo Host Two',
         email: 'host2@example.test',
         nickname: 'BookHost2',
-        password_hash: 'demo-seed-hash-host-2',
+        password_hash: null,
         role: 'HOST',
         total_exp: 0,
         created_at: new Date('2026-11-25T00:00:00.000Z'),
