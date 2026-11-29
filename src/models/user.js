@@ -33,6 +33,15 @@ module.exports = (sequelize, DataTypes) =>
         allowNull: false,
         defaultValue: 'PLAYER',
       },
+      total_exp: {
+        type: DataTypes.INTEGER,
+        allowNull: false,
+        defaultValue: 0,
+      },
+      password_hash: {
+        type: DataTypes.STRING(60),
+        allowNull: true,
+      },
     },
     {
       tableName: 'users',

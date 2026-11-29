@@ -16,7 +16,7 @@ module.exports = {
         full_name: 'Demo Host',
         email: 'host@example.test',
         nickname: 'BookHost',
-        password_hash: 'demo-seed-hash-host',
+        password_hash: null,
         role: 'HOST',
         total_exp: 0,
         created_at: seedTime,
@@ -27,11 +27,22 @@ module.exports = {
         full_name: `Demo Player ${n}`,
         email: `player${n}@example.test`,
         nickname: `Reader${n}`,
-        password_hash: `demo-seed-hash-player-${n}`,
+        password_hash: null,
         role: 'PLAYER',
         total_exp: 50,
         created_at: seedTime,
       })),
+      {
+        user_id: 6,
+        school_id: 'DEMO-ADMIN-01',
+        full_name: 'Demo Admin',
+        email: 'admin@example.test',
+        nickname: 'BookAdmin',
+        password_hash: null,
+        role: 'ADMIN',
+        total_exp: 0,
+        created_at: seedTime,
+      },
     ]);
 
     await insert('question_sets', [
@@ -43,13 +54,14 @@ module.exports = {
         grade_level: '3',
       },
     ]);
+
     await queryInterface.sequelize.query(`
-  SELECT setval(
-    pg_get_serial_sequence('question_sets', 'set_id'),
-    (SELECT MAX(set_id) FROM question_sets),
-    true
-  );
-`);
+      SELECT setval(
+        pg_get_serial_sequence('question_sets', 'set_id'),
+        (SELECT MAX(set_id) FROM question_sets),
+        true
+      );
+    `);
 
     await insert('book_effects', [
       { book_effect_id: 1, effect_type: 'MOVE_FORWARD', effect_value: 1 },
@@ -101,13 +113,14 @@ module.exports = {
         time_limit_sec: 30,
       },
     ]);
+
     await queryInterface.sequelize.query(`
-  SELECT setval(
-    pg_get_serial_sequence('game_sessions', 'session_id'),
-    (SELECT MAX(session_id) FROM game_sessions),
-    true
-  );
-`);
+      SELECT setval(
+        pg_get_serial_sequence('game_sessions', 'session_id'),
+        (SELECT MAX(session_id) FROM game_sessions),
+        true
+      );
+    `);
 
     await insert(
       'players',
@@ -126,30 +139,115 @@ module.exports = {
         joined_at: gameStart,
       }))
     );
+
     await queryInterface.sequelize.query(`
-  SELECT setval(
-    pg_get_serial_sequence('players', 'player_id'),
-    (SELECT MAX(player_id) FROM players),
-    true
-  );
-`);
+      SELECT setval(
+        pg_get_serial_sequence('players', 'player_id'),
+        (SELECT MAX(player_id) FROM players),
+        true
+      );
+    `);
 
     await insert('player_question_progress', [
-      { progress_id: 1, player_id: 1, question_id: 1, status: 'COMPLETED', attempts: 1, completed_at: gameEnd },
-      { progress_id: 2, player_id: 1, question_id: 2, status: 'COMPLETED', attempts: 1, completed_at: gameEnd },
-      { progress_id: 3, player_id: 2, question_id: 1, status: 'COMPLETED', attempts: 1, completed_at: gameEnd },
-      { progress_id: 4, player_id: 2, question_id: 2, status: 'COMPLETED', attempts: 1, completed_at: gameEnd },
-      { progress_id: 5, player_id: 3, question_id: 1, status: 'COMPLETED', attempts: 1, completed_at: gameEnd },
-      { progress_id: 6, player_id: 3, question_id: 2, status: 'RETRY', attempts: 1, completed_at: null },
+      {
+        progress_id: 1,
+        player_id: 1,
+        question_id: 1,
+        status: 'COMPLETED',
+        attempts: 1,
+        completed_at: gameEnd,
+      },
+      {
+        progress_id: 2,
+        player_id: 1,
+        question_id: 2,
+        status: 'COMPLETED',
+        attempts: 1,
+        completed_at: gameEnd,
+      },
+      {
+        progress_id: 3,
+        player_id: 2,
+        question_id: 1,
+        status: 'COMPLETED',
+        attempts: 1,
+        completed_at: gameEnd,
+      },
+      {
+        progress_id: 4,
+        player_id: 2,
+        question_id: 2,
+        status: 'COMPLETED',
+        attempts: 1,
+        completed_at: gameEnd,
+      },
+      {
+        progress_id: 5,
+        player_id: 3,
+        question_id: 1,
+        status: 'COMPLETED',
+        attempts: 1,
+        completed_at: gameEnd,
+      },
+      {
+        progress_id: 6,
+        player_id: 3,
+        question_id: 2,
+        status: 'RETRY',
+        attempts: 1,
+        completed_at: null,
+      },
     ]);
 
     await insert('answers', [
-      { answer_id: 1, player_id: 1, question_id: 1, choice_index: 1, is_correct: true, answered_at: gameStart },
-      { answer_id: 2, player_id: 1, question_id: 2, choice_index: 0, is_correct: true, answered_at: gameStart },
-      { answer_id: 3, player_id: 2, question_id: 1, choice_index: 1, is_correct: true, answered_at: gameStart },
-      { answer_id: 4, player_id: 2, question_id: 2, choice_index: 1, is_correct: false, answered_at: gameStart },
-      { answer_id: 5, player_id: 3, question_id: 1, choice_index: 1, is_correct: true, answered_at: gameStart },
-      { answer_id: 6, player_id: 3, question_id: 2, choice_index: 1, is_correct: false, answered_at: gameStart },
+      {
+        answer_id: 1,
+        player_id: 1,
+        question_id: 1,
+        choice_index: 1,
+        is_correct: true,
+        answered_at: gameStart,
+      },
+      {
+        answer_id: 2,
+        player_id: 1,
+        question_id: 2,
+        choice_index: 0,
+        is_correct: true,
+        answered_at: gameStart,
+      },
+      {
+        answer_id: 3,
+        player_id: 2,
+        question_id: 1,
+        choice_index: 1,
+        is_correct: true,
+        answered_at: gameStart,
+      },
+      {
+        answer_id: 4,
+        player_id: 2,
+        question_id: 2,
+        choice_index: 1,
+        is_correct: false,
+        answered_at: gameStart,
+      },
+      {
+        answer_id: 5,
+        player_id: 3,
+        question_id: 1,
+        choice_index: 1,
+        is_correct: true,
+        answered_at: gameStart,
+      },
+      {
+        answer_id: 6,
+        player_id: 3,
+        question_id: 2,
+        choice_index: 1,
+        is_correct: false,
+        answered_at: gameStart,
+      },
     ]);
 
     await insert('retry_pool', [
@@ -157,9 +255,27 @@ module.exports = {
     ]);
 
     await insert('leaderboard', [
-      { entry_id: 1, player_id: 1, score: 100, rank_position: 1, achieved_at: gameEnd },
-      { entry_id: 2, player_id: 2, score: 90, rank_position: 2, achieved_at: gameEnd },
-      { entry_id: 3, player_id: 3, score: 80, rank_position: 3, achieved_at: gameEnd },
+      {
+        entry_id: 1,
+        player_id: 1,
+        score: 100,
+        rank_position: 1,
+        achieved_at: gameEnd,
+      },
+      {
+        entry_id: 2,
+        player_id: 2,
+        score: 90,
+        rank_position: 2,
+        achieved_at: gameEnd,
+      },
+      {
+        entry_id: 3,
+        player_id: 3,
+        score: 80,
+        rank_position: 3,
+        achieved_at: gameEnd,
+      },
     ]);
 
     await insert('exp_transactions', [
@@ -175,16 +291,28 @@ module.exports = {
   },
 
   async down(queryInterface) {
-    await queryInterface.bulkDelete('exp_transactions', { transaction_id: [1] });
-    await queryInterface.bulkDelete('leaderboard', { entry_id: [1, 2, 3] });
+    await queryInterface.bulkDelete('exp_transactions', {
+      transaction_id: [1],
+    });
+    await queryInterface.bulkDelete('leaderboard', {
+      entry_id: [1, 2, 3],
+    });
     await queryInterface.bulkDelete('retry_pool', { pool_id: [1] });
-    await queryInterface.bulkDelete('answers', { answer_id: [1, 2, 3, 4, 5, 6] });
-    await queryInterface.bulkDelete('player_question_progress', { progress_id: [1, 2, 3, 4, 5, 6] });
+    await queryInterface.bulkDelete('answers', {
+      answer_id: [1, 2, 3, 4, 5, 6],
+    });
+    await queryInterface.bulkDelete('player_question_progress', {
+      progress_id: [1, 2, 3, 4, 5, 6],
+    });
     await queryInterface.bulkDelete('players', { player_id: [1, 2, 3] });
-    await queryInterface.bulkDelete('game_sessions', { session_id: [1] });
-    await queryInterface.bulkDelete('questions', { question_id: [1, 2] });
-    await queryInterface.bulkDelete('book_effects', { book_effect_id: [1] });
-    await queryInterface.bulkDelete('question_sets', { set_id: [1] });
-    await queryInterface.bulkDelete('users', { user_id: [1, 2, 3, 4] });
+    await queryInterface.bulkDelete('game_sessions', { session_id: 1 });
+    await queryInterface.bulkDelete('questions', {
+      question_id: [1, 2],
+    });
+    await queryInterface.bulkDelete('book_effects', { book_effect_id: 1 });
+    await queryInterface.bulkDelete('question_sets', { set_id: 1 });
+    await queryInterface.bulkDelete('users', {
+      user_id: [1, 2, 3, 4, 6],
+    });
   },
 };

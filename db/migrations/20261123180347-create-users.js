@@ -29,10 +29,6 @@ module.exports = {
         allowNull: false,
         unique: true,
       },
-      password_hash: {
-        type: Sequelize.STRING(255),
-        allowNull: false,
-      },
       role: {
         type: Sequelize.STRING(20),
         allowNull: false,
@@ -56,7 +52,7 @@ module.exports = {
       name: 'chk_users_role',
       where: {
         role: {
-          [Sequelize.Op.in]: ['PLAYER', 'HOST'],
+          [Sequelize.Op.in]: ['PLAYER', 'HOST', 'ADMIN'],
         },
       },
     });

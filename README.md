@@ -98,3 +98,15 @@ For Week 11, identify the caller with the `X-Demo-User` header:
 | POST | `/sessions/:sessionCode/join` | Join or rejoin a waiting session |
 
 Session status changes accept `ACTIVE` or `CLOSED`. A first player join returns `201`; rejoining the same session returns `200`.
+## Demo accounts
+
+Demo password: `BookWarsDemo2026`
+
+| School ID | Role |
+|---|---|
+| DEMO-HOST-01 | HOST |
+| DEMO-HOST-02 | HOST |
+| DEMO-PLAYER-01 | PLAYER |
+| DEMO-PLAYER-02 | PLAYER |
+| DEMO-PLAYER-03 | PLAYER |
+| DEMO-ADMIN-01 | ADMIN |
