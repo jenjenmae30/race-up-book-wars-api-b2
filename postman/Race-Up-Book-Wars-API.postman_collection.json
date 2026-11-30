@@ -1881,7 +1881,7 @@
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\r\n  \"school_id\": \"DEMO-PLAYER-01\"\r\n}",
+              "raw": "{\r\n  \"password\": \"BookWarsDemo2026\"\r\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -1904,12 +1904,657 @@
             }
           },
           "response": []
+        },
+        {
+          "name": "New Request",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{authToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"title\": \"Postman Test Set\",\r\n  \"description\": \"Week 13 test\",\r\n  \"subject\": \"Reading\",\r\n  \"grade_level\": \"3\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3001/api/v1/question-sets",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3001",
+              "path": [
+                "api",
+                "v1",
+                "question-sets"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "New Request",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{authToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"text\": \"Which section lists a book's chapters?\",\r\n  \"type\": \"MULTIPLE_CHOICE\",\r\n  \"choices\": [\"Index\", \"Table of contents\", \"Glossary\", \"Cover\"],\r\n  \"correct_index\": 1,\r\n  \"time_limit_sec\": 30,\r\n  \"difficulty\": \"EASY\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3001/api/v1/question-sets/3/questions",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3001",
+              "path": [
+                "api",
+                "v1",
+                "question-sets",
+                "3",
+                "questions"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Upload question set cover",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{authToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "cover",
+                  "type": "file",
+                  "src": [
+                    "/C:/Users/DICT/Desktop/race-up-book-wars/race-up-book-wars-api-b2/postman/fixtures/cover.png"
+                  ]
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://localhost:3001/api/v1/question-sets/3/cover",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3001",
+              "path": [
+                "api",
+                "v1",
+                "question-sets",
+                "3",
+                "cover"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Reject oversized cover",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{authToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "cover",
+                  "type": "file",
+                  "src": [
+                    "/C:/Users/DICT/Desktop/race-up-book-wars/race-up-book-wars-api-b2/postman/fixtures/too-large.png"
+                  ]
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://localhost:3001/api/v1/question-sets/3/cover",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3001",
+              "path": [
+                "api",
+                "v1",
+                "question-sets",
+                "3",
+                "cover"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Reject text cover",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{authToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "cover",
+                  "type": "file",
+                  "src": [
+                    "/C:/Users/DICT/Desktop/race-up-book-wars/race-up-book-wars-api-b2/postman/fixtures/cover.png"
+                  ]
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://localhost:3001/api/v1/question-sets/3/cover",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3001",
+              "path": [
+                "api",
+                "v1",
+                "question-sets",
+                "3",
+                "cover"
+              ]
+            }
+          },
+          "response": []
         }
       ]
     },
     {
-      "name": "New Folder",
-      "item": []
+      "name": "List question sets",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{authToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3001/api/v1/question-sets?page=1&limit=10&sort=title&order=asc",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3001",
+          "path": [
+            "api",
+            "v1",
+            "question-sets"
+          ],
+          "query": [
+            {
+              "key": "page",
+              "value": "1"
+            },
+            {
+              "key": "limit",
+              "value": "10"
+            },
+            {
+              "key": "sort",
+              "value": "title"
+            },
+            {
+              "key": "order",
+              "value": "asc"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "List question sets Copy 2",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{authToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3001/api/v1/question-sets?page=1&limit=10&sort=title&order=asc",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3001",
+          "path": [
+            "api",
+            "v1",
+            "question-sets"
+          ],
+          "query": [
+            {
+              "key": "page",
+              "value": "1"
+            },
+            {
+              "key": "limit",
+              "value": "10"
+            },
+            {
+              "key": "sort",
+              "value": "title"
+            },
+            {
+              "key": "order",
+              "value": "asc"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "List question sets Copy",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{authToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3001/api/v1/question-sets?page=1&limit=10&sort=title&order=asc",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3001",
+          "path": [
+            "api",
+            "v1",
+            "question-sets"
+          ],
+          "query": [
+            {
+              "key": "page",
+              "value": "1"
+            },
+            {
+              "key": "limit",
+              "value": "10"
+            },
+            {
+              "key": "sort",
+              "value": "title"
+            },
+            {
+              "key": "order",
+              "value": "asc"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "New Request",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{authToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3001/api/v1/question-sets/3/questions",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3001",
+          "path": [
+            "api",
+            "v1",
+            "question-sets",
+            "3",
+            "questions"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "New Request Copy",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{authToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"text\": \"Which section lists a book's chapters?\",\r\n  \"type\": \"MULTIPLE_CHOICE\",\r\n  \"choices\": [\"Index\", \"Table of contents\", \"Glossary\", \"Cover\"],\r\n  \"time_limit_sec\": 30,\r\n  \"difficulty\": \"EASY\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3001/api/v1/question-sets/3/questions",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3001",
+          "path": [
+            "api",
+            "v1",
+            "question-sets",
+            "3",
+            "questions"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "New Request Copy 5",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{playerToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"text\": \"Which section lists a book's chapters?\",\r\n  \"type\": \"MULTIPLE_CHOICE\",\r\n  \"choices\": [\"Index\", \"Table of contents\", \"Glossary\", \"Cover\"],\r\n  \"correct_index\": 1,\r\n  \"time_limit_sec\": 30,\r\n  \"difficulty\": \"EASY\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3001/api/v1/question-sets/3/questions",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3001",
+          "path": [
+            "api",
+            "v1",
+            "question-sets",
+            "3",
+            "questions"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "New Request Copy 3",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{authToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PATCH",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"text\": \"Which section lists a book's chapters?\",\r\n  \"type\": \"MULTIPLE_CHOICE\",\r\n  \"choices\": [\"Index\", \"Table of contents\", \"Glossary\", \"Cover\"],\r\n  \"correct_index\": 1,\r\n  \"time_limit_sec\": 30,\r\n  \"difficulty\": \"EASY\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3001/api/v1/question-sets/3/questions/5",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3001",
+          "path": [
+            "api",
+            "v1",
+            "question-sets",
+            "3",
+            "questions",
+            "5"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "New Request Copy 4",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{authToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "DELETE",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"text\": \"Which section lists a book's chapters?\",\r\n  \"type\": \"MULTIPLE_CHOICE\",\r\n  \"choices\": [\"Index\", \"Table of contents\", \"Glossary\", \"Cover\"],\r\n  \"correct_index\": 1,\r\n  \"time_limit_sec\": 30,\r\n  \"difficulty\": \"EASY\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3001/api/v1/question-sets/3/questions/5",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3001",
+          "path": [
+            "api",
+            "v1",
+            "question-sets",
+            "3",
+            "questions",
+            "5"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "New Request",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{authToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"title\": \"Postman Test Set\",\r\n  \"description\": \"Week 13 test\",\r\n  \"subject\": \"Reading\",\r\n  \"grade_level\": \"3\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3001/api/v1/question-sets",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3001",
+          "path": [
+            "api",
+            "v1",
+            "question-sets"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "New Request Copy 2",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{authToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"text\": \"Which section lists a book's chapters?\",\r\n  \"type\": \"MULTIPLE_CHOICE\",\r\n  \"choices\": [\"Index\", \"Table of contents\", \"Glossary\", \"Cover\"],\r\n  \"correct_index\": 1,\r\n  \"time_limit_sec\": 30,\r\n  \"difficulty\": \"EASY\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3001/api/v1/question-sets/3/questions",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3001",
+          "path": [
+            "api",
+            "v1",
+            "question-sets",
+            "3",
+            "questions"
+          ]
+        }
+      },
+      "response": []
     }
   ],
   "variable": [

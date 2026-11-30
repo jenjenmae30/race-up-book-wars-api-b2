@@ -1,3 +1,5 @@
+'use strict';
+
 const { Sequelize, DataTypes } = require('sequelize');
 const env = require('../config/env');
 const dbConfig = require('../config/database')[env.nodeEnv];
@@ -11,11 +13,21 @@ const sequelize = new Sequelize(
 
 const User = require('./user')(sequelize, DataTypes);
 const QuestionSet = require('./question-set')(sequelize, DataTypes);
+const Question = require('./question')(sequelize, DataTypes);
 const GameSession = require('./game-session')(sequelize, DataTypes);
 const Player = require('./player')(sequelize, DataTypes);
 
 User.hasMany(QuestionSet, { foreignKey: 'host_user_id' });
 QuestionSet.belongsTo(User, { foreignKey: 'host_user_id', as: 'host' });
+
+QuestionSet.hasMany(Question, {
+  foreignKey: 'set_id',
+  as: 'questions',
+});
+Question.belongsTo(QuestionSet, {
+  foreignKey: 'set_id',
+  as: 'questionSet',
+});
 
 User.hasMany(GameSession, {
   foreignKey: 'host_user_id',
@@ -38,6 +50,7 @@ module.exports = {
   DataTypes,
   User,
   QuestionSet,
+  Question,
   GameSession,
   Player,
 };

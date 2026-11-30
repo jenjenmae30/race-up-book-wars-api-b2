@@ -1,4 +1,6 @@
-// Builds the Express app. Does NOT start listening - server.js does that.
+'use strict';
+
+// Builds the Express app. Does NOT start listening; server.js does that.
 const express = require('express');
 const path = require('node:path');
 const morgan = require('morgan');
@@ -9,7 +11,6 @@ const errorHandler = require('./middlewares/error-handler');
 
 const app = express();
 
-// Middleware runs in this order for every request.
 if (env.nodeEnv !== 'test') app.use(morgan('dev'));
 app.use(express.json());
 
