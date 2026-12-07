@@ -284,6 +284,179 @@
       ]
     },
     {
+      "name": "Question Bank - Rules",
+      "item": [
+        {
+          "name": "Invalid sort returns 400",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/question-sets?sort=made_up",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Invalid sort returns 400\", function () { pm.response.to.have.status(400);  });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Unmatched search returns an empty list",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/question-sets?q=M2-No-Matching-Set-8391",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Unmatched search returns an empty list\", function () { pm.response.to.have.status(200); pm.expect(pm.response.json().data).to.be.an('array').that.is.empty; });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Host creates a multiple-choice question",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/question-sets/{{m2CoverSetId}}/questions",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"text\":\"Which place lends books?\",\"type\":\"MULTIPLE_CHOICE\",\"choices\":[\"Library\",\"Gym\"],\"correct_index\":0,\"time_limit_sec\":30,\"difficulty\":\"EASY\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Host creates a multiple-choice question\", function () { pm.response.to.have.status(201);  });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Host lists questions in the set",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/question-sets/{{m2CoverSetId}}/questions",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Host lists questions in the set\", function () { pm.response.to.have.status(200);  });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Out-of-range correct index returns 400",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/question-sets/{{m2CoverSetId}}/questions",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"text\":\"Which place lends books?\",\"type\":\"MULTIPLE_CHOICE\",\"choices\":[\"Library\",\"Gym\"],\"correct_index\":2,\"time_limit_sec\":30,\"difficulty\":\"EASY\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Out-of-range correct index returns 400\", function () { pm.response.to.have.status(400);  });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Player cannot create a question",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/question-sets/{{m2CoverSetId}}/questions",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{playerToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"text\":\"Which place lends books?\",\"type\":\"MULTIPLE_CHOICE\",\"choices\":[\"Library\",\"Gym\"],\"correct_index\":0,\"time_limit_sec\":30,\"difficulty\":\"EASY\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Player cannot create a question\", function () { pm.response.to.have.status(403);  });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "Accounts",
       "item": [
         {
