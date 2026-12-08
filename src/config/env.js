@@ -1,27 +1,66 @@
 'use strict';
 
-// Loads .env once and fails fast when a required key is missing.
 require('dotenv').config({ quiet: true });
 
-const REQUIRED = [
-  'DB_HOST',
-  'DB_PORT',
-  'DB_NAME',
-  'DB_USER',
-  'DB_PASSWORD',
+const connectionString = process.env.DATABASE_URL?.trim();
+const databaseKeys = ['DB_HOST', 'DB_PORT', 'DB_NAME', 'DB_USER', 'DB_PASSWORD'];
+
+const required = [
   'HUB_API_KEY',
   'JWT_SECRET',
   'JWT_EXPIRES_IN',
   'CORS_ORIGINS',
+  ...(connectionString ? [] : databaseKeys),
 ];
 
-const missing = REQUIRED.filter((key) => !process.env[key]);
+const missing = required.filter((key) => !process.env[key]);
 
 if (missing.length > 0) {
   throw new Error(
-    `Missing required .env keys: ${missing.join(', ')}. ` +
-      'Copy .env.example to .env and fill in your own values.'
+    `Missing required environment variables: ${missing.join(', ')}. ` +
+      'See .env.example for local setup.'
   );
+}
+
+function readDatabaseSettings() {
+  const ssl = process.env.DB_SSL === 'true';
+
+  if (!connectionString) {
+    return {
+      host: process.env.DB_HOST,
+      port: Number(process.env.DB_PORT),
+      name: process.env.DB_NAME,
+      user: process.env.DB_USER,
+      password: process.env.DB_PASSWORD,
+      ssl,
+    };
+  }
+
+  if (!URL.canParse(connectionString)) {
+    throw new Error('DATABASE_URL must be a valid PostgreSQL connection URL.');
+  }
+
+  const url = new URL(connectionString);
+
+  if (
+    !['postgres:', 'postgresql:'].includes(url.protocol) ||
+    !url.hostname ||
+    !url.username ||
+    url.pathname.length <= 1
+  ) {
+    throw new Error('DATABASE_URL must include a PostgreSQL host, user, and database.');
+  }
+
+  const sslMode = url.searchParams.get('sslmode');
+
+  return {
+    host: url.hostname,
+    port: Number(url.port || 5432),
+    name: decodeURIComponent(url.pathname.slice(1)),
+    user: decodeURIComponent(url.username),
+    password: decodeURIComponent(url.password),
+    ssl: ssl || ['require', 'verify-ca', 'verify-full'].includes(sslMode),
+  };
 }
 
 module.exports = {
@@ -36,11 +75,5 @@ module.exports = {
     .split(',')
     .map((origin) => origin.trim())
     .filter(Boolean),
-  db: {
-    host: process.env.DB_HOST,
-    port: Number(process.env.DB_PORT),
-    name: process.env.DB_NAME,
-    user: process.env.DB_USER,
-    password: process.env.DB_PASSWORD,
-  },
+  db: readDatabaseSettings(),
 };
