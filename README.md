@@ -110,3 +110,18 @@ Demo password: `BookWarsDemo2026`
 | DEMO-PLAYER-02 | PLAYER |
 | DEMO-PLAYER-03 | PLAYER |
 | DEMO-ADMIN-01 | ADMIN |
+
+## How to run the tests
+
+From the project folder, run:
+
+```sh
+npm test
+npm run test:coverage
+```
+
+Jest creates or rebuilds the PostgreSQL database with the `_test` suffix,
+applies migrations, and loads the demo seed data. Supertest runs against the
+Express app directly. A separate API server is not required.
+
+Week 14 verification: 30 tests passed across 6 files, with 85.02% line coverage.

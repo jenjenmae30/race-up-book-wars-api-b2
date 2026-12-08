@@ -19,7 +19,7 @@ function safeUser(user) {
 }
 
 async function list(req, res) {
-  const accounts = await users.list();
+  const accounts = await users.findAll();
   res.status(200).json({ users: accounts.map(safeUser) });
 }
 
@@ -36,6 +36,7 @@ async function updateRole(req, res) {
   }
 
   const account = await users.findById(userId);
+
   if (!account) {
     throw notFound('USER_NOT_FOUND', 'User account was not found.');
   }
@@ -44,7 +45,7 @@ async function updateRole(req, res) {
     throw conflict('CANNOT_CHANGE_OWN_ROLE', 'An admin cannot change their own role.');
   }
 
-  const updated = await users.updateRole(userId, role);
+  const updated = await users.update(account, { role });
   res.status(200).json({ user: safeUser(updated) });
 }
 
