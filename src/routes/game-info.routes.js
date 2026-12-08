@@ -1,3 +1,5 @@
+'use strict';
+
 const { Router } = require('express');
 const gameInfoController = require('../controllers/game-info.controller');
 

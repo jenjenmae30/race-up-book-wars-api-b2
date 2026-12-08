@@ -125,3 +125,18 @@ applies migrations, and loads the demo seed data. Supertest runs against the
 Express app directly. A separate API server is not required.
 
 Week 14 verification: 30 tests passed across 6 files, with 85.02% line coverage.
+
+## Live deployment
+
+Live API: https://race-up-book-wars-jenjenmae30.onrender.com/api/v1
+
+[Swagger UI](https://race-up-book-wars-jenjenmae30.onrender.com/api/v1/docs/)
+
+[![CS 313 check](https://github.com/jenjenmae30/race-up-book-wars-api-b2/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/jenjenmae30/race-up-book-wars-api-b2/actions/workflows/check.yml)
+
+### Deploying to Render
+
+The Render Blueprint uses `render.yaml` on `main` to create the web service
+and PostgreSQL database. Set the Hub key, allowed origins, and initial admin
+credentials in Render's Environment settings. The service applies database
+migrations and creates the initial admin on startup.
