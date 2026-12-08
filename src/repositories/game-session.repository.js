@@ -10,8 +10,11 @@ function findById(sessionId) {
   return GameSession.findByPk(sessionId);
 }
 
-function findByCode(sessionCode) {
-  return GameSession.findOne({ where: { session_code: sessionCode } });
+function findByCode(sessionCode, options = {}) {
+  return GameSession.findOne({
+    ...options,
+    where: { session_code: sessionCode },
+  });
 }
 
 function findAllByHost(hostUserId) {
@@ -21,8 +24,8 @@ function findAllByHost(hostUserId) {
   });
 }
 
-async function update(session, data) {
-  return session.update(data);
+function update(session, data, options = {}) {
+  return session.update(data, options);
 }
 
 module.exports = {
