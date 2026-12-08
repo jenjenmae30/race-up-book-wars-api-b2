@@ -2,7 +2,9 @@
 
 require('dotenv').config({ quiet: true });
 
-const connectionString = process.env.DATABASE_URL?.trim();
+const nodeEnv = process.env.NODE_ENV || 'development';
+const isTest = nodeEnv === 'test';
+const connectionString = isTest ? '' : process.env.DATABASE_URL?.trim();
 const databaseKeys = ['DB_HOST', 'DB_PORT', 'DB_NAME', 'DB_USER', 'DB_PASSWORD'];
 
 const required = [
@@ -26,10 +28,15 @@ function readDatabaseSettings() {
   const ssl = process.env.DB_SSL === 'true';
 
   if (!connectionString) {
+    const databaseName = process.env.DB_NAME;
+    const name = isTest && !databaseName.endsWith('_test')
+      ? `${databaseName}_test`
+      : databaseName;
+
     return {
       host: process.env.DB_HOST,
       port: Number(process.env.DB_PORT),
-      name: process.env.DB_NAME,
+      name,
       user: process.env.DB_USER,
       password: process.env.DB_PASSWORD,
       ssl,
@@ -64,7 +71,7 @@ function readDatabaseSettings() {
 }
 
 module.exports = {
-  nodeEnv: process.env.NODE_ENV || 'development',
+  nodeEnv,
   port: Number(process.env.PORT) || 3001,
   hubApiKey: process.env.HUB_API_KEY,
   jwt: {
