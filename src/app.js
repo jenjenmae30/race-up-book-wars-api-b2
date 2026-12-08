@@ -1,8 +1,9 @@
 'use strict';
 
-// Builds the Express app. Does NOT start listening; server.js does that.
-const express = require('express');
 const path = require('node:path');
+const express = require('express');
+const cors = require('cors');
+const helmet = require('helmet');
 const morgan = require('morgan');
 const env = require('./config/env');
 const routes = require('./routes');
@@ -11,13 +12,29 @@ const errorHandler = require('./middlewares/error-handler');
 
 const app = express();
 
-if (env.nodeEnv !== 'test') app.use(morgan('dev'));
+app.set('trust proxy', 1);
+
+if (env.nodeEnv !== 'test') {
+  app.use(morgan('dev'));
+}
+
+app.use(
+  helmet({
+    crossOriginResourcePolicy: { policy: 'cross-origin' },
+  })
+);
+
+app.use(
+  cors({
+    origin(origin, callback) {
+      const allowed = !origin || env.corsOrigins.includes(origin);
+      callback(null, allowed);
+    },
+  })
+);
+
 app.use(express.json());
-
-// Serve uploaded cover files from the uploads folder.
 app.use('/uploads', express.static(path.join(__dirname, '..', 'uploads')));
-
-// Hub Contract: every API endpoint lives under /api/v1.
 app.use('/api/v1', routes);
 
 app.use(notFound);
