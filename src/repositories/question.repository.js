@@ -2,8 +2,9 @@
 
 const { Question } = require('../models');
 
-function listBySet(setId) {
+function listBySet(setId, options = {}) {
   return Question.findAll({
+    ...options,
     where: { set_id: setId },
     order: [['question_id', 'ASC']],
   });

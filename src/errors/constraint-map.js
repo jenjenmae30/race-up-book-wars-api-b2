@@ -31,4 +31,9 @@ module.exports = {
     code: 'INVALID_HOST',
     message: 'The host account for this question set does not exist.',
   },
+  uq_answers_player_question: {
+    status: 409,
+    code: 'ANSWER_ALREADY_SUBMITTED',
+    message: 'You already answered this question.',
+  },
 };

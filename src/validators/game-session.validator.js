@@ -22,8 +22,20 @@ const createSession = [
 
 const updateSessionStatus = [
   body('status')
+    .if((value, { req }) =>
+      value !== undefined || req.body?.current_position === undefined
+    )
     .isIn(['ACTIVE', 'CLOSED'])
-    .withMessage('status must be ACTIVE or CLOSED.'),
+    .withMessage('Send status ACTIVE or CLOSED, or send current_position.'),
+
+  body('current_position')
+    .optional()
+    .isInt({ min: 1 })
+    .withMessage('current_position must be a positive integer.')
+    .bail()
+    .toInt()
+    .custom((value, { req }) => req.body.status !== 'CLOSED')
+    .withMessage('Advance and close the session in separate requests.'),
 ];
 
 module.exports = {

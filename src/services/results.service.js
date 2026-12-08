@@ -1,28 +1,37 @@
-// Hub Contract rule 7: builds the results of finished games in the shared format.
-// You do NOT need to change this file. Your work is in results.repository.js.
+'use strict';
+
 const resultsRepository = require('../repositories/results.repository');
 
-// Ranks completed players by score. Equal scores share a rank: 1, 1, 3 ...
-function rankPlayers(players) {
-  const sorted = [...players].sort((a, b) => b.score - a.score || a.nickname.localeCompare(b.nickname));
+function rankPlayers(players, { includeIncomplete = false } = {}) {
+  const sorted = [...players].sort(
+    (a, b) => b.score - a.score || a.nickname.localeCompare(b.nickname)
+  );
+
   let rank = 0;
-  let previous = null;
-  let seen = 0;
+  let previousScore = null;
+  let rankedCount = 0;
+
   return sorted.map((player) => {
-    if (player.completed) {
-      seen += 1;
-      if (player.score !== previous) rank = seen;
-      previous = player.score;
+    const shouldRank = player.completed || includeIncomplete;
+
+    if (shouldRank) {
+      rankedCount += 1;
+
+      if (player.score !== previousScore) {
+        rank = rankedCount;
+      }
+
+      previousScore = player.score;
     }
-    return { ...player, rank: player.completed ? rank : null };
+
+    return { ...player, rank: shouldRank ? rank : null };
   });
 }
 
 async function listFinishedGames(since) {
   const rows = await resultsRepository.findFinishedGamePlayers(since);
-
-  // One entry per finished game, in the order the games ended.
   const games = new Map();
+
   for (const row of rows) {
     if (!games.has(row.session_code)) {
       games.set(row.session_code, {
@@ -32,6 +41,7 @@ async function listFinishedGames(since) {
         players: [],
       });
     }
+
     games.get(row.session_code).players.push({
       school_id: String(row.school_id),
       nickname: String(row.nickname),
@@ -45,8 +55,14 @@ async function listFinishedGames(since) {
     .map((game) => {
       const players = rankPlayers(game.players);
       const podium = players
-        .filter((p) => p.rank !== null && p.rank <= 3)
-        .map(({ rank, school_id: schoolId, nickname, score }) => ({ rank, school_id: schoolId, nickname, score }));
+        .filter((player) => player.rank !== null && player.rank <= 3)
+        .map(({ rank, school_id: schoolId, nickname, score }) => ({
+          rank,
+          school_id: schoolId,
+          nickname,
+          score,
+        }));
+
       return { ...game, players, podium };
     });
 }
