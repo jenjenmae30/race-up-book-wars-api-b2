@@ -1,3 +1,5 @@
+'use strict';
+
 module.exports = (sequelize, DataTypes) =>
   sequelize.define(
     'QuestionSet',
@@ -6,7 +8,6 @@ module.exports = (sequelize, DataTypes) =>
         type: DataTypes.INTEGER,
         primaryKey: true,
         autoIncrement: true,
-        allowNull: false,
       },
       host_user_id: {
         type: DataTypes.INTEGER,
@@ -25,8 +26,12 @@ module.exports = (sequelize, DataTypes) =>
         allowNull: false,
       },
       grade_level: {
-        type: DataTypes.STRING(50),
+        type: DataTypes.STRING(30),
         allowNull: false,
+      },
+      cover_url: {
+        type: DataTypes.STRING(255),
+        allowNull: true,
       },
     },
     {

@@ -100,6 +100,14 @@ module.exports = {
       },
     ]);
 
+    await queryInterface.sequelize.query(`
+      SELECT setval(
+        pg_get_serial_sequence('questions', 'question_id'),
+        (SELECT MAX(question_id) FROM questions),
+        true
+      );
+    `);
+
     await insert('game_sessions', [
       {
         session_id: 1,

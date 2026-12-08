@@ -48,5 +48,7 @@ module.exports = (sequelize, DataTypes) =>
       timestamps: true,
       createdAt: 'created_at',
       updatedAt: false,
+      defaultScope: { attributes: { exclude: ['password_hash'] } },
+      scopes: { withPassword: { attributes: { include: ['password_hash'] } } },
     }
   );

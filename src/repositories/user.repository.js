@@ -1,44 +1,28 @@
-'use strict';
-
 const { User } = require('../models');
 
 function findBySchoolId(schoolId) {
   return User.findOne({ where: { school_id: schoolId } });
 }
 
+// The ONLY query that reads the password hash: login needs it to compare.
 function findForLogin(schoolId) {
-  return User.findOne({ where: { school_id: schoolId } });
+  return User.scope('withPassword').findOne({ where: { school_id: schoolId } });
 }
 
 function findById(userId) {
   return User.findByPk(userId);
 }
 
+function findAll() {
+  return User.findAll({ order: [['user_id', 'ASC']] });
+}
+
 function create(data) {
   return User.create(data);
 }
 
-function list() {
-  return User.findAll({
-    attributes: { exclude: ['password_hash'] },
-    order: [['school_id', 'ASC']],
-  });
+function update(user, changes) {
+  return user.update(changes);
 }
 
-async function updateRole(userId, role) {
-  const user = await User.findByPk(userId);
-  if (!user) return null;
-
-  user.role = role;
-  await user.save();
-  return user;
-}
-
-module.exports = {
-  findBySchoolId,
-  findForLogin,
-  findById,
-  create,
-  list,
-  updateRole,
-};
+module.exports = { findBySchoolId, findForLogin, findById, findAll, create, update };
