@@ -1,31 +1,69 @@
-// Week 16: writes docs/api-reference.md from src/docs/openapi.yaml, so the
-// printed reference and Swagger UI never disagree.  npm run docs:api
-const fs = require('fs');
-const path = require('path');
-const YAML = require('yaml');
-const pkg = require('../package.json');
+'use strict';
 
-const spec = YAML.parse(fs.readFileSync(path.join(__dirname, '..', 'src', 'docs', 'openapi.yaml'), 'utf8'));
-const verbs = ['get', 'post', 'put', 'patch', 'delete'];
-const lines = [`# API reference: ${spec.info.title} ${pkg.version}`, '',
-  `Generated from \`src/docs/openapi.yaml\` by \`npm run docs:api\`. Base URL: \`/api/v1\`. Try every endpoint in Swagger UI at \`/api/v1/docs/\`.`, '',
-  'Every error answers `{ "error": { "code": "...", "message": "..." } }`. "Login" means the header `Authorization: Bearer <token>`.', ''];
-const byTag = {};
-for (const [url, item] of Object.entries(spec.paths)) {
-  for (const verb of verbs.filter((v) => item[v])) {
-    const op = item[verb];
-    const tag = (op.tags || ['Other'])[0];
-    (byTag[tag] = byTag[tag] || []).push({ url, verb, op });
+const fs = require('node:fs');
+const path = require('node:path');
+const yaml = require('yaml');
+const { version } = require('../package.json');
+
+const root = path.join(__dirname, '..');
+const docsDir = path.join(root, 'docs');
+const specPath = path.join(root, 'src', 'docs', 'openapi.yaml');
+const spec = yaml.parse(fs.readFileSync(specPath, 'utf8'));
+const methods = ['get', 'post', 'put', 'patch', 'delete'];
+const groups = new Map();
+
+for (const [route, pathItem] of Object.entries(spec.paths)) {
+  for (const method of methods) {
+    const operation = pathItem[method];
+    if (!operation) continue;
+
+    const tag = operation.tags?.[0] || 'Other';
+    if (!groups.has(tag)) groups.set(tag, []);
+
+    groups.get(tag).push({ route, method, operation });
   }
 }
-for (const [tag, ops] of Object.entries(byTag)) {
-  lines.push(`## ${tag}`, '', '| Method | Path | What it does | Needs | Answers |', '|---|---|---|---|---|');
-  for (const { url, verb, op } of ops) {
-    const needs = (op.security || []).map((s) => (s.bearerAuth ? 'login' : 'X-Hub-Key')).join(', ') || 'nothing';
-    const answers = Object.keys(op.responses).join(', ');
-    lines.push(`| ${verb.toUpperCase()} | \`${url}\` | ${op.summary.replace(/\|/g, '/')} | ${needs} | ${answers} |`);
+
+const lines = [
+  `# API reference: ${spec.info.title} ${version}`,
+  '',
+  'Generated from `src/docs/openapi.yaml` by `npm run docs:api`.',
+  '',
+  'Base path: `/api/v1`. Interactive documentation: `/api/v1/docs/`.',
+  '',
+];
+
+let count = 0;
+
+for (const [tag, entries] of groups) {
+  lines.push(
+    `## ${tag}`,
+    '',
+    '| Method | Path | Purpose | Authorization | Responses |',
+    '| --- | --- | --- | --- | --- |'
+  );
+
+  for (const { route, method, operation } of entries) {
+    const schemes = (operation.security || []).flatMap(Object.keys);
+    const authorization = schemes.map((scheme) => {
+      if (scheme === 'bearerAuth') return 'Bearer token';
+      if (scheme === 'hubKey') return '`X-Hub-Key`';
+      return scheme;
+    }).join(', ') || 'Public';
+
+    const summary = operation.summary.replace(/\|/g, '/');
+    const responses = Object.keys(operation.responses).join(', ');
+
+    lines.push(
+      `| ${method.toUpperCase()} | \`${route}\` | ${summary} | ${authorization} | ${responses} |`
+    );
+    count += 1;
   }
+
   lines.push('');
 }
-fs.writeFileSync(path.join(__dirname, '..', 'docs', 'api-reference.md'), `${lines.join('\n')}\n`);
-console.log(`Wrote docs/api-reference.md: ${Object.values(byTag).flat().length} operations.`);
+
+fs.mkdirSync(docsDir, { recursive: true });
+fs.writeFileSync(path.join(docsDir, 'api-reference.md'), `${lines.join('\n')}\n`);
+
+console.log(`Wrote docs/api-reference.md: ${count} operations.`);

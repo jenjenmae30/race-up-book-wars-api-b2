@@ -140,3 +140,13 @@ The Render Blueprint uses `render.yaml` on `main` to create the web service
 and PostgreSQL database. Set the Hub key, allowed origins, and initial admin
 credentials in Render's Environment settings. The service applies database
 migrations and creates the initial admin on startup.
+
+## SE1 Portfolio
+
+- [Technical specification](docs/technical-spec.md)
+- [Data dictionary](docs/data-dictionary.md)
+- [API reference](docs/api-reference.md)
+- [User guide](docs/user-guide.md)
+- [SE2 handoff](docs/se2-handoff.md)
+- [System diagrams](docs/diagrams/)
+- [Changelog](CHANGELOG.md)
