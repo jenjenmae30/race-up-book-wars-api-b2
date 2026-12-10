@@ -60,34 +60,38 @@
 
 ## Week 15 — M5 API Documentation and Live Deployment
 
-- Dates worked: [your dates]
-- Time spent: [your hours]
-- Work completed: Published OpenAPI documentation for 28 operations, set up
-  Swagger UI, deployed to Render, and ran a live two-player smoke test.
-- Problem and fix: The Week 15 checker found that `/game-info` returned 404.
-  I restored the route and added a regression test that verifies `/game-info`
-  and `/results` use the same game slug.
-- Design decision: Store the public endpoint contract in OpenAPI so Swagger UI
-  and the generated API reference can use the same source.
+- Dates worked: [Enter your actual dates]
+- Time spent: [Enter your total hours]
+- Work completed: Documented 28 API operations in OpenAPI, set up Swagger UI,
+  deployed the API to Render, and ran a live two-player smoke test.
+- Problem and fix: The Week 15 checker found that `/game-info` returned HTTP 404.
+  I restored the route and added a regression test to verify that `/game-info`
+  and `/results` report the same game slug.
+- Design decision: Use the OpenAPI specification as the shared source for Swagger
+  UI and the generated API reference.
+- Verification: The local Week 15 checker passed 50 checks with 0 failures.
+  Jest passed 35 tests with 86.81% line coverage.
 - Evidence: Commit `e42642b` records the metadata fix and live API documentation.
-  The local checker passed 50 checks with zero failures. Jest passed 35 tests
-  with 86.81% line coverage. Live session `217892` was played and closed, and
-  the Hub results request returned HTTP 200.
+  I played and closed live session `217892`, and the Hub results request returned
+  HTTP 200.
 
 ## Week 16 — M6 Portfolio and Release
 
-- Dates worked: [your dates]
-- Time spent: [your hours so far]
-- Work completed: Generated the API reference and data dictionary, wrote the
-  technical specification, user guide, and SE2 handoff, and added six diagrams
+- Dates worked: [Enter your actual dates]
+- Time spent: [Enter your total hours]
+- Work completed: Wrote the technical specification, user guide, and SE2 handoff.
+  Generated the API reference and data dictionary, and added six system diagrams
   and a changelog.
-- Design decision: Generate the API reference from OpenAPI and the data
-  dictionary from PostgreSQL so both documents can be refreshed as the code changes.
-- Evidence: The API reference contains 28 operations. The data dictionary covers
-  11 tables with zero missing descriptions. All six PNG diagrams are in
+- Design decision: Generate the API reference from OpenAPI and the data dictionary
+  from PostgreSQL so both can be refreshed as the project changes.
+- Verification: The local Week 16 checker passed 54 checks with 0 failures,
+  including all four portfolio checks.
+- Evidence: The API reference covers 28 operations. The data dictionary covers
+  all 11 tables with zero missing descriptions. All six PNG diagrams are in
   `docs/diagrams`.
-- Pending: Run the Week 16 checker, merge the portfolio PR, and publish the
-  `v1.0.0` release. Record the checker result and release link after verification.
+- Release: Merged portfolio PR #9 into `main` and published
+  [v1.0.0](https://github.com/jenjenmae30/race-up-book-wars-api-b2/releases/tag/v1.0.0)
+  from merge commit `231a6fa`.
 
 ## AI assistance
 
